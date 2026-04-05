@@ -1,0 +1,29 @@
+<h1>Persistent Todo List</h1>
+<p>Current Database: <strong style="color: blue; text-transform: uppercase;">{{dbType}}</strong></p>
+
+<form action="/todos" method="POST" style="margin-bottom: 20px;">
+    <input type="text" name="text" placeholder="What needs to be done?" required>
+    <button type="submit">Add Todo</button>
+</form>
+
+<div>
+    {{#each todos}}
+    <div class="todo-item">
+        <span class="{{#if this.completed}}completed{{/if}}">{{this.text}}</span>
+        
+        <div class="actions">
+            <form action="/todos/{{this.id}}/toggle" method="POST">
+                <input type="hidden" name="text" value="{{this.text}}">
+                <input type="hidden" name="completed" value="{{this.completed}}">
+                <button type="submit">{{#if this.completed}}Undo{{else}}Complete{{/if}}</button>
+            </form>
+
+            <form action="/todos/{{this.id}}/delete" method="POST">
+                <button type="submit" style="color: white; background-color: red; border: none; border-radius: 3px;">Delete</button>
+            </form>
+        </div>
+    </div>
+    {{else}}
+    <p>No todos found. Add one above!</p>
+    {{/each}}
+</div>
